@@ -1,0 +1,1 @@
+{"redirects":[{"source":"/album","destination":"https://panel-invitados-qr.vercel.app/subir/boda-montserrat-y-guillermo","permanent":false}],"headers":[{"source":"/assets/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=86400, stale-while-revalidate=604800"}]}]}

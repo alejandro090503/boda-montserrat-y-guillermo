@@ -1,0 +1,35 @@
+[
+ {
+  "archivo": "assets/cuadro.mp4",
+  "tipo": "video",
+  "formato": "vertical 9:16, 8 segundos, sin audio, cámara fija, bucle continuo",
+  "transparente": false,
+  "referencias": [
+   "assets/cuadro.webp (cuadro inicial y cuadro final, la misma imagen)"
+  ],
+  "prompt": "Usa la imagen adjunta como primer cuadro y también como último cuadro, para que el video se repita sin corte. Es una pintura al óleo romántica de estilo renacentista: una pareja se besa en un balcón de piedra con rosas, cortinaje vino, una columna y un cielo azul con luna llena. Convierte la pintura en un cuadro vivo muy sutil, conservando intactos la pincelada, el craquelado del óleo, los colores vino, verde olivo, marfil y oro viejo, y la composición. Movimiento permitido: las nubes se desplazan muy despacio detrás de la torre, el resplandor de la luna respira apenas, las hojas y las rosas de la enredadera se mecen con una brisa ligera, el cortinaje vino ondula con suavidad, la capa verde y la falda marfil se mueven unos milímetros, y dos o tres pétalos rosados caen lentamente frente a los escalones. La pareja permanece en la misma pose, sin abrir los ojos, sin cambiar de rostro ni de manos. Cámara completamente fija: sin zoom, sin paneo, sin temblor. Luz constante de principio a fin, sin destellos ni parpadeos. Formato vertical 9:16, 8 segundos, sin audio. Sin texto, sin letras, sin marcas de agua, sin marcos, sin personas nuevas, sin estilo fotográfico, sin 3D y sin apariencia de caricatura."
+ },
+ {
+  "archivo": "assets/mascotas.webp",
+  "tipo": "imagen",
+  "formato": "1200x1000 px, horizontal 6:5",
+  "transparente": true,
+  "referencias": [
+   "_src/orig/f6.jpg (perrita blanca)",
+   "_src/orig/f10.jpg (gato negro, rostro y cuerpo)",
+   "_src/orig/f7.jpg (gato negro, perfil)"
+  ],
+  "prompt": "Ilustración en acuarela tradicional de dos mascotas reales, una perrita y un gato, sentados juntos y muy cerca, vistos de frente y de cuerpo completo, mirando al espectador con expresión tierna. Usa las fotos adjuntas para respetar el parecido exacto de cada uno. La perrita es pequeña, de pelo corto blanco crema, orejas dobladas con un tono beige, nariz café oscuro, hocico corto con la lengua rosa asomada y cola enroscada hacia arriba. El gato es negro, de pelo corto con reflejos café, orejas grandes y puntiagudas, ojos amarillo ámbar y cuerpo delgado. La perrita lleva al cuello un pequeño moño de listón color vino #740101 y el gato un corbatín del mismo color vino. Técnica: acuarela victoriana de libro ilustrado de 1890, trazo fino de tinta sepia, veladuras transparentes, bordes de pigmento seco, papel visible en las luces y pocas salpicaduras suaves en verde olivo #6b8656 y vino #740101 alrededor de la base, que se deshacen en agua sin formar un suelo. Paleta: vino #740101, verde olivo #6b8656, champán #F7E7CE, negro cálido y blanco crema. Fondo blanco puro #FFFFFF, liso y parejo hasta las orillas, para poder recortarlo; nada debe tocar los bordes de la imagen. Formato horizontal 1200 por 1000 píxeles. Sin texto, sin letras, sin marco, sin personas, sin otros animales, sin sobre, sin sombra proyectada, sin estilo fotográfico, sin 3D y sin apariencia de caricatura digital."
+ },
+ {
+  "archivo": "assets/sobre.mp4",
+  "tipo": "video",
+  "formato": "vertical 9:16, 8 segundos, sin audio, cámara fija",
+  "transparente": false,
+  "referencias": [
+   "assets/sobre-poster.jpg (cuadro inicial)",
+   "assets/tarjeta.webp (tarjetita con el monograma)"
+  ],
+  "prompt": "Video vertical 9:16 de 8 segundos con cámara cenital completamente fija. El primer cuadro es exactamente la imagen adjunta del sobre: papel color vino con textura gofrada, cerrado con un sello de lacre dorado que lleva las letras G y M entrelazadas dentro de una corona de laurel. Segundo 0 a 1: el sobre permanece quieto. Segundo 1 a 4: la solapa superior se despega con calma junto con el sello, que se conserva entero y legible, y se abre hacia arriba hasta dejar ver el interior vino del sobre. Segundo 4 a 7: del interior sube despacio una sola tarjetita vertical de papel algodón marfil, idéntica a la segunda imagen adjunta, con el monograma G M en caligrafía color vino #740101 al centro de un marco victoriano de volutas grabadas en el mismo color. Segundo 7 a 8: la tarjetita queda quieta, de frente, centrada y ocupando casi todo el alto del cuadro, con el monograma perfectamente nítido y sin deformarse. Luz natural suave desde arriba a la izquierda, constante en todo el video. No debe haber ningún efecto de luz: sin destellos, sin resplandor saliendo del sobre, sin rayos, sin partículas, sin fundido a blanco. Movimiento lento y realista de papel grueso. Paleta: vino #740101 y vino oscuro, marfil, champán #F7E7CE y oro viejo. Sin audio, sin manos, sin personas, sin flores, sin listones, sin más texto que las letras G y M, sin marcas de agua."
+ }
+]
