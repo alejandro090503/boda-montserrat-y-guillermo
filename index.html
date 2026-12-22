@@ -97,9 +97,12 @@ section{position:relative;padding:56px 10px;isolation:isolate}
 /* ═════════ PORTADA ═════════ */
 #portada{height:100svh;min-height:600px;padding:0;display:flex;align-items:flex-end;justify-content:center}
 .cuadro{position:absolute;inset:0 0 -40px;z-index:-3;overflow:hidden;-webkit-mask-image:linear-gradient(#000 0 56%,rgba(0,0,0,.6) 74%,transparent 98%);mask-image:linear-gradient(#000 0 56%,rgba(0,0,0,.6) 74%,transparent 98%)}
-.cuadro i,.cuadro video{position:absolute;inset:-3% -4%;width:108%;height:106%;object-fit:cover}
-.cuadro i{background:url(assets/cuadro.webp) 46% 0/cover no-repeat;animation:deriva 24s ease-in-out infinite alternate;transform-origin:46% 28%}
-@keyframes deriva{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.2%,1%)}}
+.cuadro .marco-v{position:absolute;inset:-2% -3%;animation:deriva 26s ease-in-out infinite alternate;transform-origin:42% 24%}
+.cuadro i,.cuadro video{position:absolute;inset:0;width:100%;height:100%}
+.cuadro i{background:url(assets/cuadro.webp) 27% 0/cover no-repeat}
+.cuadro video{object-fit:cover;object-position:27% 0;opacity:0;transition:opacity 1.4s ease;-webkit-mask:url(assets/cuadro-mascara.webp) 27% 0/cover no-repeat;mask:url(assets/cuadro-mascara.webp) 27% 0/cover no-repeat}
+.cuadro video.va{opacity:1}
+@keyframes deriva{from{transform:scale(1)}to{transform:scale(1.05)}}
 .velo{position:absolute;inset:0;z-index:-2;background:linear-gradient(rgba(20,6,6,.28),rgba(20,6,6,0) 20%,rgba(40,5,8,0) 50%,rgba(40,5,8,.62) 74%,rgba(40,5,8,.5) 88%,rgba(40,5,8,0))}
 .hero-txt{text-align:center;color:var(--champan);padding:0 8px 104px;text-shadow:0 2px 16px rgba(20,2,4,.85),0 0 3px rgba(20,2,4,.5)}
 .hero-txt .pre{font-family:var(--script);font-size:1.9rem;line-height:1}
@@ -309,7 +312,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
 
 <div class="wrap">
 <section id="portada" data-f="v">
-  <div class="cuadro" id="cuadro"><i></i></div>
+  <div class="cuadro" id="cuadro"><div class="marco-v"><i></i></div></div>
   <div class="velo"></div>
   <div class="hero-txt">
     <div class="pre">Nuestra boda</div>
@@ -527,9 +530,12 @@ $$('[data-f]').forEach(function(s){ioF.observe(s)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
 $$('.pieza,.album-st').forEach(function(el){io.observe(el)});
 
-/* ── Portada animada: entra sola si existe assets/cuadro.mp4 ── */
-if(!RM)fetch('assets/cuadro.mp4',{method:'HEAD'}).then(function(r){if(!r.ok||!/video/.test(r.headers.get('content-type')||''))return;
-  var v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src='assets/cuadro.mp4';v.addEventListener('playing',function(){var i=$('#cuadro i');if(i)i.style.opacity=0},{once:true});$('#cuadro').appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){})}).catch(function(){});
+/* ── Portada: cuadro vivo sobre la pintura fija; la máscara deja intacta a la pareja ── */
+function cuadroVivo(){if(RM||(navigator.connection&&navigator.connection.saveData))return;
+  var v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';v.src='assets/cuadro.mp4';
+  v.addEventListener('playing',function(){v.classList.add('va')},{once:true});$('#cuadro .marco-v').appendChild(v);
+  var va=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};
+  new IntersectionObserver(function(e){e[0].isIntersecting?va():v.pause()}).observe($('#portada'))}
 
 /* ── Calendario ── */
 (function(){var h='<span class="h">D</span><span class="h">L</span><span class="h">M</span><span class="h">M</span><span class="h">J</span><span class="h">V</span><span class="h">S</span>',i;
@@ -557,7 +563,7 @@ vin.addEventListener('click',alterna);$('#pPlay').addEventListener('click',alter
 
 /* ── Sobre: se abre el video y sale la tarjetita con el monograma, sin destello ── */
 var sobre=$('#sobre'),vid=$('#sobreVideo'),paso=0,reloj;
-function tarjeta(){if(paso!==1)return;paso=2;clearTimeout(reloj);sobre.classList.add('tarjeta');reloj=setTimeout(entra,4200)}
+function tarjeta(){if(paso!==1)return;paso=2;cuadroVivo();clearTimeout(reloj);sobre.classList.add('tarjeta');reloj=setTimeout(entra,4200)}
 function entra(){if(paso===3)return;paso=3;clearTimeout(reloj);sobre.classList.add('fuera');document.body.classList.remove('bloqueado');document.body.classList.add('listo');setTimeout(function(){sobre.remove()},1200);arrancaAuto()}
 function toca(){if(paso===0){paso=1;sobre.classList.add('abierto');suena();vid.muted=true;vid.addEventListener('ended',tarjeta);reloj=setTimeout(tarjeta,6500);var q=vid.play();if(q&&q.catch)q.catch(tarjeta)}
   else if(paso===2&&toca.t&&Date.now()-toca.t>1800)entra();
