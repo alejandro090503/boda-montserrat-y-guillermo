@@ -3,3 +3,6 @@ _src/*
 !_src/prompts.json
 .vercel
 .env*
+
+.vercel
+.env*
