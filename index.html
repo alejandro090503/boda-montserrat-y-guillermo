@@ -40,9 +40,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .tapiz{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-10;background:#1a0506}
 .tapiz i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;visibility:hidden;transition:opacity 1.6s ease,visibility 0s 1.6s}
 .tapiz i.on{opacity:1;visibility:visible;transition:opacity 1.6s ease,visibility 0s}
-.tapiz .v.img{background-image:url(assets/oleo-cortina.webp)}
+.tapiz .v.img{background-image:url(assets/oleo-seda.webp)}
 .tapiz .o.img{background-image:url(assets/oleo-jardin.webp)}
 .tapiz .c.img{background-image:url(assets/oleo-cielo.webp)}
+.tapiz .c.img{background-position:50% 10%}
+.tapiz canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease}
+.tapiz canvas.va{opacity:1}
 .tapiz::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 75% at 50% 45%,rgba(20,4,6,0) 35%,rgba(20,4,6,.5) 100%)}
 
 .wrap{max-width:480px;margin:0 auto;position:relative}
@@ -525,6 +528,7 @@ body.listo .flot{opacity:1;pointer-events:auto}
   <a href="#invitacion">Invitación</a><a href="#cuenta">Cuenta regresiva</a><a href="#lugar">Ceremonia y recepción</a><a href="#itinerario">Itinerario</a><a href="#familia">Nuestra familia</a><a href="#clima">El clima</a><a href="#vestimenta">Vestimenta</a><a href="#regalos">Lluvia de sobres</a><a href="#hospedaje">Hospedaje</a><a href="#album">Tus fotos</a><a href="#rsvp">Confirmar asistencia</a>
 </nav>
 
+<script src="fondos.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -535,9 +539,6 @@ var URL_BODA='https://boda-montserrat-y-guillermo.vercel.app',API='https://panel
 function pad(n){return (n<10?'0':'')+n}
 
 /* ── Fondo al óleo según la sección que cruza el centro ── */
-var capas={v:$('#tapiz .v'),o:$('#tapiz .o'),c:$('#tapiz .c')};
-function fondo(k){for(var n in capas)if(n!==k)capas[n].classList.remove('on');capas[k].classList.add('img','on')}
-fondo('v');addEventListener('load',function(){setTimeout(function(){capas.o.classList.add('img');capas.c.classList.add('img')},2500)});
 var ioF=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)fondo(e.target.dataset.f)})},{rootMargin:'-50% 0px -50% 0px'});
 $$('[data-f]').forEach(function(s){ioF.observe(s)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
